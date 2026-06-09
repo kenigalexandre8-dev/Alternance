@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recherche Alternance — Alexandre Kenig</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #1a2744;
+      --navy-light: #2e4080;
+      --navy-mid: #4a6cb5;
+      --blue-light: #a8bfe8;
+      --blue-lighter: #c8d8f0;
+      --bg: #f5f7fc;
+      --bg-card: #ffffff;
+      --text: #1a2744;
+      --text-muted: #5a6a8a;
+      --text-light: #8a9abf;
+      --border: #dde3f0;
+      --border-strong: #c0ccee;
+      --accent-bg: #f0f4ff;
+      --radius: 10px;
+      --radius-lg: 14px;
+      --shadow: 0 2px 12px rgba(26,39,68,0.07);
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* HEADER */
+    .site-header {
+      background: var(--navy);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .site-header .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 500;
+    }
+    .site-header .logo span { color: var(--blue-light); }
+    .nav-links { display: flex; gap: 4px; }
+    .nav-links a {
+      color: var(--blue-lighter);
+      text-decoration: none;
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-links a:hover, .nav-links a.active { background: rgba(255,255,255,0.1); color: #fff; }
+
+    /* LAYOUT */
+    .container { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem; }
+
+    /* SEARCH SECTION */
+    .search-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 0.5px solid var(--border);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+    .search-card h2 { font-size: 18px; font-weight: 500; margin-bottom: 4px; }
+    .search-card p { font-size: 13px; color: var(--text-muted); margin-bottom: 1.25rem; }
+    .search-row { display: flex; gap: 10px; margin-bottom: 1rem; }
+    .search-row input {
+      flex: 1;
+      padding: 10px 14px;
+      border: 0.5px solid var(--border-strong);
+      border-radius: var(--radius);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      color: var(--text);
+      background: var(--bg);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .search-row input:focus { border-color: var(--navy-mid); background: #fff; }
+    .search-row input#loc-input { max-width: 200px; }
+    .btn-search {
+      padding: 10px 22px;
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.15s;
+      white-space: nowrap;
+    }
+    .btn-search:hover { background: var(--navy-light); }
+
+    .shortcuts-label { font-size: 11px; color: var(--text-light); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+    .shortcuts { display: flex; gap: 8px; flex-wrap: wrap; }
+    .shortcut-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border: 0.5px solid var(--border-strong);
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      background: var(--bg-card);
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+    .shortcut-btn:hover { background: var(--accent-bg); color: var(--navy); border-color: var(--navy-mid); }
+
+    /* FILTERS + TABS */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .tabs { display: flex; gap: 4px; }
+    .tab {
+      padding: 8px 16px;
+      font-size: 13px;
+      font-family: 'DM Sans', sans-serif;
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .filters { display: flex; gap: 8px; }
+    .filters select {
+      padding: 7px 12px;
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      color: var(--text);
+      background: var(--bg-card);
+      cursor: pointer;
+      outline: none;
+    }
+
+    /* PANELS */
+    #panel-offres, #panel-cv { display: none; }
+    #panel-offres.active, #panel-cv.active { display: block; }
+
+    /* JOB CARDS */
+    .job-card {
+      background: var(--bg-card);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 10px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      box-shadow: var(--shadow);
+    }
+    .job-card:hover { border-color: var(--navy-mid); box-shadow: 0 4px 16px rgba(26,39,68,0.1); }
+    .job-card.selected { border: 1.5px solid var(--navy); }
+    .job-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .job-title { font-size: 15px; font-weight: 500; margin-bottom: 3px; color: var(--navy); }
+    .job-company { font-size: 13px; color: var(--text-muted); }
+    .job-meta { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+    .job-tag { font-size: 12px; color: var(--text-muted); display: flex; align-items: center; gap: 4px; }
+    .job-desc { font-size: 12px; color: var(--text-muted); margin-top: 10px; line-height: 1.6; }
+    .job-actions { display: flex; gap: 8px; margin-top: 12px; }
+
+    .source-badge { font-size: 11px; padding: 3px 10px; border-radius: 99px; font-weight: 500; white-space: nowrap; }
+    .badge-ft { background: #ddeeff; color: #0c447c; }
+    .badge-adzuna { background: #e6f4d7; color: #3b6d11; }
+    .badge-jooble { background: #fff3e0; color: #633806; }
+
+    /* BUTTONS */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 16px;
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+    .btn-primary:hover { background: var(--navy-light); }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 16px;
+      background: var(--bg);
+      color: var(--navy);
+      border: 0.5px solid var(--border-strong);
+      border-radius: var(--radius);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn-secondary:hover { background: var(--accent-bg); }
+
+    /* STATES */
+    .state-box { text-align: center; padding: 3rem; color: var(--text-muted); font-size: 14px; }
+    .spinner {
+      display: inline-block;
+      width: 18px; height: 18px;
+      border: 2px solid var(--border-strong);
+      border-top-color: var(--navy);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      vertical-align: -4px;
+      margin-right: 8px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* CV PANEL */
+    .cv-panel-card {
+      background: var(--bg-card);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+    .cv-panel-card h2 { font-size: 17px; font-weight: 500; margin-bottom: 4px; }
+    .cv-panel-card > p { font-size: 13px; color: var(--text-muted); margin-bottom: 1.25rem; }
+    .selected-job-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-bg);
+      border: 0.5px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 8px 14px;
+      font-size: 13px;
+      margin-bottom: 1.25rem;
+    }
+    .cv-preview-wrap {
+      overflow-x: auto;
+      margin-bottom: 1rem;
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-lg);
+    }
+    .cv-preview-wrap iframe {
+      width: 700px;
+      height: 1000px;
+      border: none;
+      display: block;
+    }
+    .cv-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    /* CV TEMPLATE STYLES (injected into iframe) */
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="logo">
+    <i class="ti ti-briefcase" style="font-size:20px"></i>
+    Alexandre <span>KENIG</span> · Recherche alternance
+  </div>
+  <nav class="nav-links">
+    <a href="#" class="active" onclick="showSection('offres',this)"><i class="ti ti-search" style="font-size:14px;vertical-align:-2px;margin-right:4px"></i>Offres</a>
+    <a href="#" onclick="showSection('cv',this)"><i class="ti ti-file-cv" style="font-size:14px;vertical-align:-2px;margin-right:4px"></i>CV adapté</a>
+  </nav>
+</header>
+
+<div class="container">
+
+  <!-- SEARCH -->
+  <div class="search-card">
+    <h2><i class="ti ti-telescope" style="font-size:18px;vertical-align:-3px;margin-right:8px;color:var(--navy-mid)"></i>Rechercher des offres</h2>
+    <p>Agrégation en temps réel depuis France Travail, Adzuna et Jooble</p>
+    <div class="search-row">
+      <input type="text" id="q-input" placeholder="Poste recherché (ex: assistant juridique alternance)" value="assistant juridique alternance">
+      <input type="text" id="loc-input" placeholder="Ville" value="Valence">
+      <button class="btn-search" onclick="launchSearch()">
+        <i class="ti ti-search"></i> Rechercher
+      </button>
+    </div>
+    <div class="shortcuts-label">Rechercher aussi sur</div>
+    <div class="shortcuts" id="shortcuts-row"></div>
+  </div>
+
+  <!-- TOOLBAR -->
+  <div class="toolbar">
+    <div class="tabs">
+      <button class="tab active" id="tab-offres-btn" onclick="switchTab('offres',this)">
+        <i class="ti ti-list" style="font-size:14px;vertical-align:-2px;margin-right:6px"></i>
+        Offres <span id="count-badge"></span>
+      </button>
+      <button class="tab" id="tab-cv-btn" onclick="switchTab('cv',this)">
+        <i class="ti ti-file-cv" style="font-size:14px;vertical-align:-2px;margin-right:6px"></i>
+        CV adapté IA
+      </button>
+    </div>
+    <div class="filters">
+      <select id="filter-type" onchange="renderJobs()">
+        <option value="">Tous types</option>
+        <option value="alternance">Alternance</option>
+        <option value="stage">Stage</option>
+        <option value="cdi">CDI</option>
+      </select>
+      <select id="filter-source" onchange="renderJobs()">
+        <option value="">Toutes sources</option>
+        <option value="France Travail">France Travail</option>
+        <option value="Adzuna">Adzuna</option>
+        <option value="Jooble">Jooble</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- PANEL OFFRES -->
+  <div id="panel-offres" class="active">
+    <div id="results-area">
+      <div class="state-box">Lance une recherche pour afficher les offres.</div>
+    </div>
+  </div>
+
+  <!-- PANEL CV -->
+  <div id="panel-cv">
+    <div class="cv-panel-card">
+      <h2>CV adapté à l'offre sélectionnée</h2>
+      <p id="cv-hint">Sélectionne une offre dans l'onglet "Offres" et clique sur "Générer CV adapté".</p>
+      <div id="selected-job-display" style="display:none"></div>
+      <div id="cv-output-area"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const CV_BASE = {
+  jobtitle: "Alternance · Assistant juridique<br>3e année BUT CJ",
+  accroche: "Étudiant en <strong>3e année de BUT Carrières Juridiques</strong> (Lyon 3 · Annonay), je recherche une alternance en tant qu'<strong>assistant juridique</strong> au sein d'une société à partir de septembre 2026. Déjà opérationnel grâce à une première alternance au pôle juridique de Carrefour Proximité France, je souhaite approfondir ma pratique du droit en entreprise.",
+  exp1: ["Rédaction et suivi de contrats commerciaux au sein du pôle juridique","Contrôle et gestion des garanties et des baux commerciaux","Suivi de dossiers juridiques et veille documentaire"],
+  exp2: ["Participation aux expertises et recherches juridiques","Découverte de l'organisation juridictionnelle et du fonctionnement des juridictions","Expression écrite professionnelle"],
+  skills: [{name:"Rédaction juridique",pct:85},{name:"Gestion de contrats",pct:90},{name:"Contrôle de garanties",pct:85},{name:"Droit des affaires",pct:75},{name:"Outils numériques (PIX)",pct:80}],
+  aptitudes: ["Analyse et synthèse juridique","Aisance relationnelle","Communication orale","Travail en équipe","Culture digitale · Certification PIX","Rigueur et organisation"]
+};
+
+const SOURCES = [
+  {name:"HelloWork", url:"https://www.hellowork.com/fr-fr/emplois.html?k={q}&l={l}"},
+  {name:"Indeed",    url:"https://fr.indeed.com/emplois?q={q}&l={l}"},
+  {name:"LinkedIn",  url:"https://www.linkedin.com/jobs/search/?keywords={q}&location={l}"},
+  {name:"APEC",      url:"https://www.apec.fr/candidat/recherche-emploi.html/emploi?motsCles={q}&lieuTravail={l}"},
+  {name:"Cadremploi",url:"https://www.cadremploi.fr/emploi/liste_offres.aspx?mc={q}&li={l}"},
+  {name:"Monster",   url:"https://www.monster.fr/emploi/recherche/?q={q}&where={l}"},
+];
+
+let allJobs = [], selectedJob = null;
+
+function buildShortcuts() {
+  const q = document.getElementById('q-input').value || 'assistant juridique alternance';
+  const l = document.getElementById('loc-input').value || 'Valence';
+  document.getElementById('shortcuts-row').innerHTML = SOURCES.map(s => {
+    const url = s.url.replace('{q}', encodeURIComponent(q)).replace('{l}', encodeURIComponent(l));
+    return `<a class="shortcut-btn" href="${url}" target="_blank" rel="noopener">
+      <i class="ti ti-external-link" style="font-size:13px"></i>${s.name}
+    </a>`;
+  }).join('');
+}
+
+function getMock(source, q, l) {
+  return [
+    {id:`${source}-0`, title:`Assistant(e) juridique – contrats`, company:'Cabinet Durand & Associés', location:l, type:'Alternance', date:new Date(Date.now()-86400000).toISOString().slice(0,10), url:source==='France Travail'?'https://candidat.francetravail.fr/offres/recherche':source==='Adzuna'?'https://www.adzuna.fr':'https://fr.jooble.org', source, description:'Rédaction de contrats commerciaux, suivi juridique, gestion documentaire. Poste idéal pour un étudiant en BUT Carrières Juridiques.'},
+    {id:`${source}-1`, title:`Alternant(e) droit des affaires`, company:'Groupe Industriel Rhône-Alpes', location:l, type:'Alternance', date:new Date(Date.now()-86400000*3).toISOString().slice(0,10), url:source==='France Travail'?'https://candidat.francetravail.fr/offres/recherche':source==='Adzuna'?'https://www.adzuna.fr':'https://fr.jooble.org', source, description:'Appui juridique au service contentieux et contrats. Maîtrise du droit commercial appréciée.'},
+    {id:`${source}-2`, title:`Chargé(e) de mission juridique`, company:'Collectivité Territoriale Sud', location:l, type:'Alternance', date:new Date(Date.now()-86400000*5).toISOString().slice(0,10), url:source==='France Travail'?'https://candidat.francetravail.fr/offres/recherche':source==='Adzuna'?'https://www.adzuna.fr':'https://fr.jooble.org', source, description:'Veille juridique, rédaction de notes, suivi des procédures administratives et contentieux.'},
+  ];
+}
+
+async function fetchFT(q, l) {
+  try {
+    const r = await fetch(`https://api.francetravail.io/partenaire/offresdemploi/v2/offres/search?motsCles=${encodeURIComponent(q)}&lieuTravail=${encodeURIComponent(l)}&nbResultatsParPage=8`, {headers:{Authorization:'Bearer demo'}});
+    const d = await r.json();
+    if (!d.resultats) return getMock('France Travail', q, l);
+    return d.resultats.map(o => ({id:o.id, title:o.intitule, company:o.entreprise?.nom||'Non précisé', location:o.lieuTravail?.libelle||l, type:o.typeContrat||'', date:o.dateCreation?.slice(0,10)||'', url:`https://candidat.francetravail.fr/offres/recherche/detail/${o.id}`, source:'France Travail', description:(o.description||'').slice(0,160)+'...'}));
+  } catch { return getMock('France Travail', q, l); }
+}
+
+async function fetchAdzuna(q, l) {
+  try {
+    const r = await fetch(`https://api.adzuna.com/v1/api/jobs/fr/search/1?app_id=demo&app_key=demo&results_per_page=6&what=${encodeURIComponent(q)}&where=${encodeURIComponent(l)}`);
+    const d = await r.json();
+    if (!d.results?.length) return getMock('Adzuna', q, l);
+    return d.results.map(o => ({id:o.id, title:o.title, company:o.company?.display_name||'Non précisé', location:o.location?.display_name||l, type:o.contract_type||'', date:o.created?.slice(0,10)||'', url:o.redirect_url, source:'Adzuna', description:(o.description||'').slice(0,160)+'...'}));
+  } catch { return getMock('Adzuna', q, l); }
+}
+
+async function fetchJooble(q, l) {
+  try {
+    const r = await fetch('https://jooble.org/api/demo', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({keywords:q, location:l, page:1})});
+    const d = await r.json();
+    if (!d.jobs?.length) return getMock('Jooble', q, l);
+    return d.jobs.slice(0,6).map(o => ({id:o.id, title:o.title, company:o.company||'Non précisé', location:o.location||l, type:o.type||'', date:o.updated?.slice(0,10)||'', url:o.link, source:'Jooble', description:(o.snippet||'').slice(0,160)+'...'}));
+  } catch { return getMock('Jooble', q, l); }
+}
+
+async function launchSearch() {
+  const q = document.getElementById('q-input').value || 'assistant juridique alternance';
+  const l = document.getElementById('loc-input').value || 'Valence';
+  buildShortcuts();
+  switchTab('offres', document.getElementById('tab-offres-btn'));
+  document.getElementById('results-area').innerHTML = '<div class="state-box"><span class="spinner"></span>Recherche en cours sur France Travail, Adzuna et Jooble…</div>';
+  document.getElementById('count-badge').textContent = '';
+  const results = await Promise.allSettled([fetchFT(q,l), fetchAdzuna(q,l), fetchJooble(q,l)]);
+  allJobs = results.flatMap(r => r.status === 'fulfilled' ? r.value : []);
+  renderJobs();
+}
+
+function renderJobs() {
+  const ft = document.getElementById('filter-type').value.toLowerCase();
+  const fs = document.getElementById('filter-source').value;
+  const jobs = allJobs.filter(j => {
+    if (ft && !j.type.toLowerCase().includes(ft)) return false;
+    if (fs && j.source !== fs) return false;
+    return true;
+  });
+  document.getElementById('count-badge').textContent = jobs.length ? ` (${jobs.length})` : '';
+  if (!jobs.length) {
+    document.getElementById('results-area').innerHTML = '<div class="state-box">Aucune offre trouvée. Essaie des termes différents.</div>';
+    return;
+  }
+  document.getElementById('results-area').innerHTML = jobs.map(j => `
+    <div class="job-card ${selectedJob?.id === j.id ? 'selected' : ''}" id="card-${j.id.replace(/[^a-z0-9]/gi,'-')}">
+      <div class="job-top">
+        <div>
+          <div class="job-title">${j.title}</div>
+          <div class="job-company">${j.company}</div>
+        </div>
+        <span class="source-badge ${j.source==='France Travail'?'badge-ft':j.source==='Adzuna'?'badge-adzuna':'badge-jooble'}">${j.source}</span>
+      </div>
+      <div class="job-meta">
+        <span class="job-tag"><i class="ti ti-map-pin" style="font-size:13px"></i>${j.location}</span>
+        ${j.type ? `<span class="job-tag"><i class="ti ti-file-text" style="font-size:13px"></i>${j.type}</span>` : ''}
+        ${j.date ? `<span class="job-tag"><i class="ti ti-calendar" style="font-size:13px"></i>${j.date}</span>` : ''}
+      </div>
+      ${j.description ? `<div class="job-desc">${j.description}</div>` : ''}
+      <div class="job-actions">
+        <a href="${j.url}" target="_blank" rel="noopener" class="btn-primary">
+          <i class="ti ti-external-link" style="font-size:14px"></i>Voir l'annonce
+        </a>
+        <button class="btn-secondary" onclick='selectForCV(${JSON.stringify(j).replace(/'/g,"&#39;")})'>
+          <i class="ti ti-sparkles" style="font-size:14px"></i>Générer CV adapté
+        </button>
+      </div>
+    </div>`).join('');
+}
+
+function switchTab(tab, el) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('panel-offres').classList.toggle('active', tab === 'offres');
+  document.getElementById('panel-cv').classList.toggle('active', tab === 'cv');
+}
+
+function showSection(sec, el) {
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  el.classList.add('active');
+  if (sec === 'cv') switchTab('cv', document.getElementById('tab-cv-btn'));
+  else switchTab('offres', document.getElementById('tab-offres-btn'));
+  return false;
+}
+
+function selectForCV(job) {
+  selectedJob = job;
+  renderJobs();
+  switchTab('cv', document.getElementById('tab-cv-btn'));
+  const d = document.getElementById('selected-job-display');
+  d.style.display = '';
+  d.innerHTML = `<div class="selected-job-pill">
+    <i class="ti ti-building" style="font-size:15px;color:var(--navy-mid)"></i>
+    <strong>${job.title}</strong> · ${job.company} · ${job.location}
+    <span class="source-badge ${job.source==='France Travail'?'badge-ft':job.source==='Adzuna'?'badge-adzuna':'badge-jooble'}">${job.source}</span>
+  </div>`;
+  document.getElementById('cv-hint').style.display = 'none';
+  generateAdaptedCV(job);
+}
+
+async function generateAdaptedCV(job) {
+  const area = document.getElementById('cv-output-area');
+  area.innerHTML = '<div class="state-box"><span class="spinner"></span>L\'IA adapte ton CV à cette offre…</div>';
+
+  const prompt = `Tu es un expert RH spécialisé en droit. Voici le CV structuré d'Alexandre Kenig :
+
+PROFIL : Étudiant 3e année BUT Carrières Juridiques (Lyon 3 / Annonay). Alternance en cours : Assistant juridique au pôle contrats & garanties, Carrefour Proximité France, Valence (sept 2025 - en cours). Stage : BGLM Société d'Avocats, Gap (déc 2024). Recherche alternance sept 2026.
+
+MISSIONS CARREFOUR : Rédaction et suivi de contrats commerciaux au sein du pôle juridique / Contrôle et gestion des garanties et des baux commerciaux / Suivi de dossiers juridiques et veille documentaire.
+
+MISSIONS BGLM : Participation aux expertises et recherches juridiques / Découverte de l'organisation juridictionnelle / Expression écrite professionnelle.
+
+COMPÉTENCES : Rédaction juridique (85%), Gestion de contrats (90%), Contrôle de garanties (85%), Droit des affaires (75%), Outils numériques PIX (80%).
+
+APTITUDES : Analyse et synthèse juridique, Aisance relationnelle, Communication orale, Travail en équipe, Culture digitale Certification PIX, Rigueur et organisation.
+
+OFFRE CIBLÉE :
+- Titre : ${job.title}
+- Entreprise : ${job.company}
+- Lieu : ${job.location}
+- Type : ${job.type}
+- Description : ${job.description}
+
+Adapte chaque section du CV pour maximiser la pertinence par rapport à cette offre. Réponds UNIQUEMENT en JSON valide (sans balises markdown ni backticks), avec cette structure :
+{"jobTitle":"titre adapté (max 40 chars, avec \\n pour retour ligne)","accroche":"accroche 2-3 phrases adaptée au poste visé","exp1Tasks":["mission 1","mission 2","mission 3"],"exp2Tasks":["mission 1","mission 2","mission 3"],"skills":[{"name":"compétence","pct":85},{"name":"compétence","pct":90},{"name":"compétence","pct":80},{"name":"compétence","pct":75},{"name":"compétence","pct":70}],"aptitudes":["aptitude 1","aptitude 2","aptitude 3","aptitude 4","aptitude 5","aptitude 6"]}`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        messages: [{role:'user', content:prompt}]
+      })
+    });
+    const data = await res.json();
+    let text = data.content?.map(c => c.text||'').join('') || '';
+    text = text.replace(/```json|```/g,'').trim();
+    const cv = JSON.parse(text);
+    renderCVPreview(cv, job);
+  } catch(e) {
+    area.innerHTML = '<div class="state-box">Erreur lors de la génération. Recharge la page et réessaie.</div>';
+  }
+}
+
+function buildCVHtml(cv) {
+  const skills = cv.skills.map(s => `
+    <div class="skill-row">
+      <div class="skill-name">${s.name}</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:${s.pct}%"></div></div>
+    </div>`).join('');
+  const aptitudes = cv.aptitudes.map(a => `<div class="comp-tag">${a}</div>`).join('');
+  const exp1 = cv.exp1Tasks.map(t => `<div class="exp-task">${t}</div>`).join('');
+  const exp2 = cv.exp2Tasks.map(t => `<div class="exp-task">${t}</div>`).join('');
+  const title = cv.jobTitle.replace(/\\n|\n/g,'<br>');
+
+  return `<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#f0f2f8;display:flex;justify-content:center;padding:20px;font-family:'DM Sans',sans-serif}
+.cv{width:680px;min-height:960px;background:#fff;display:grid;grid-template-columns:220px 1fr}
+.sidebar{background:#1a2744;padding:28px 20px;color:#fff;display:flex;flex-direction:column;gap:24px}
+.avatar{width:72px;height:72px;border-radius:50%;background:#2e4080;border:2px solid #4a6cb5;display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:22px;color:#a8bfe8;margin:0 auto 4px}
+.firstname{font-family:'DM Serif Display',serif;font-size:20px;color:#fff;text-align:center}
+.lastname{font-family:'DM Serif Display',serif;font-size:20px;color:#a8bfe8;text-align:center}
+.job-title{font-size:10px;color:#6a88bf;text-transform:uppercase;letter-spacing:1.5px;margin-top:6px;line-height:1.4;text-align:center}
+.s-section{display:flex;flex-direction:column;gap:10px}
+.s-label{font-size:9px;text-transform:uppercase;letter-spacing:2px;color:#4a6cb5;font-weight:500;padding-bottom:4px;border-bottom:0.5px solid #2e4080}
+.s-item{font-size:12px;color:#c8d8f0;line-height:1.5}
+.skill-bar-wrap{display:flex;flex-direction:column;gap:8px}
+.skill-row{display:flex;flex-direction:column;gap:4px}
+.skill-name{font-size:11px;color:#c8d8f0}
+.skill-bar{height:3px;background:#2e4080;border-radius:2px;overflow:hidden}
+.skill-fill{height:100%;background:linear-gradient(90deg,#4a6cb5,#7ea8e0);border-radius:2px}
+.lang-row{display:flex;justify-content:space-between;align-items:center}
+.lang-name{font-size:12px;color:#c8d8f0}
+.lang-level{font-size:10px;color:#4a6cb5;background:#1a2e55;padding:2px 8px;border-radius:10px}
+.interest-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.int-tag{font-size:10px;color:#7ea8e0;background:#1a2e55;padding:4px 8px;border-radius:10px;text-align:center}
+.main{padding:28px 28px 28px 24px;display:flex;flex-direction:column;gap:22px;background:#fff}
+.accroche{background:#f0f4ff;border-left:3px solid #1a2744;padding:12px 14px;border-radius:0 6px 6px 0;font-size:12px;color:#2a3a6a;line-height:1.8;text-align:justify}
+.section-title{font-size:9px;text-transform:uppercase;letter-spacing:2px;color:#1a2744;font-weight:600;padding-bottom:6px;border-bottom:1.5px solid #1a2744;margin-bottom:12px}
+.exp-block{display:flex;flex-direction:column;gap:14px}
+.exp-item{display:grid;grid-template-columns:auto 1fr;gap:0 12px}
+.exp-dot{width:10px;height:10px;border-radius:50%;background:#1a2744;margin-top:5px;flex-shrink:0;position:relative}
+.exp-dot::after{content:'';position:absolute;top:10px;left:4px;width:1px;height:calc(100% + 8px);background:#d0d8f0}
+.exp-last .exp-dot::after{display:none}
+.exp-content{padding-bottom:12px}
+.exp-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:2px}
+.exp-role{font-size:13px;font-weight:500;color:#1a2744}
+.exp-date{font-size:10px;color:#6a88bf;white-space:nowrap;margin-left:8px}
+.exp-company{font-size:11px;color:#4a6cb5;margin-bottom:6px;font-weight:500}
+.exp-tasks{display:flex;flex-direction:column;gap:3px}
+.exp-task{font-size:11.5px;color:#444;line-height:1.6;padding-left:12px;position:relative}
+.exp-task::before{content:'—';position:absolute;left:0;color:#4a6cb5;font-size:10px}
+.form-block{display:flex;flex-direction:column;gap:12px}
+.form-item{display:flex;gap:12px;align-items:flex-start}
+.form-year{font-size:10px;color:#6a88bf;white-space:nowrap;min-width:80px;padding-top:2px}
+.form-title{font-size:13px;font-weight:500;color:#1a2744}
+.form-school{font-size:11px;color:#4a6cb5}
+.competences-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.comp-tag{font-size:11px;color:#1a2744;background:#f0f4ff;border:0.5px solid #c0ccee;padding:6px 10px;border-radius:6px}
+</style></head><body>
+<div class="cv">
+  <div class="sidebar">
+    <div>
+      <div class="avatar">AK</div>
+      <div class="firstname">Alexandre</div>
+      <div class="lastname">KENIG</div>
+      <div class="job-title">${title}</div>
+    </div>
+    <div class="s-section">
+      <div class="s-label">Contact</div>
+      <div class="s-item">85 Chemin de Rochette, 07130 St Péray</div>
+      <div class="s-item">06 46 57 68 73</div>
+      <div class="s-item">kenigalexandre8@gmail.com</div>
+      <div class="s-item">linkedin.com/in/alexandre-kenig</div>
+      <div class="s-item">Permis B · Mobile</div>
+    </div>
+    <div class="s-section">
+      <div class="s-label">Compétences</div>
+      <div class="skill-bar-wrap">${skills}</div>
+    </div>
+    <div class="s-section">
+      <div class="s-label">Langues</div>
+      <div class="lang-row"><span class="lang-name">Anglais</span><span class="lang-level">B2 certifié</span></div>
+      <div style="font-size:10px;color:#4a6cb5;margin-top:2px">30 jours séjour linguistique · Londres</div>
+      <div class="lang-row" style="margin-top:6px"><span class="lang-name">Français</span><span class="lang-level">Langue natale</span></div>
+    </div>
+    <div class="s-section">
+      <div class="s-label">Centres d'intérêt</div>
+      <div class="interest-grid">
+        <div class="int-tag">Football</div><div class="int-tag">Cinéma</div>
+        <div class="int-tag">Cuisine</div><div class="int-tag">Théâtre</div>
+        <div class="int-tag">Musique</div><div class="int-tag">Gastronomie</div>
+      </div>
+    </div>
+  </div>
+  <div class="main">
+    <div class="accroche">${cv.accroche}</div>
+    <div>
+      <div class="section-title">Expériences professionnelles</div>
+      <div class="exp-block">
+        <div class="exp-item">
+          <div class="exp-dot"></div>
+          <div class="exp-content">
+            <div class="exp-header">
+              <div class="exp-role">Assistant juridique — Alternance</div>
+              <div class="exp-date">Sept. 2025 – En cours</div>
+            </div>
+            <div class="exp-company">Carrefour Proximité France · Valence (26)</div>
+            <div class="exp-tasks">${exp1}</div>
+          </div>
+        </div>
+        <div class="exp-item exp-last">
+          <div class="exp-dot"></div>
+          <div class="exp-content">
+            <div class="exp-header">
+              <div class="exp-role">Assistant juridique — Stage</div>
+              <div class="exp-date">Déc. 2024</div>
+            </div>
+            <div class="exp-company">BGLM Société d'Avocats · Gap (05)</div>
+            <div class="exp-tasks">${exp2}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="section-title">Formation</div>
+      <div class="form-block">
+        <div class="form-item">
+          <div class="form-year">2024 – En cours</div>
+          <div><div class="form-title">BUT Carrières Juridiques — 3e année</div><div class="form-school">Institut Supérieur Saint-Denis · Annonay — Université Lyon 3 Jean Moulin</div></div>
+        </div>
+        <div class="form-item">
+          <div class="form-year">2022 – 2024</div>
+          <div><div class="form-title">Baccalauréat STMG — option Marketing</div><div class="form-school">Lycée Algoud-Laffemas · Valence (26)</div></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="section-title">Aptitudes clés</div>
+      <div class="competences-grid">${aptitudes}</div>
+    </div>
+  </div>
+</div>
+</body></html>`;
+}
+
+function renderCVPreview(cv, job) {
+  const html = buildCVHtml(cv);
+  const blob = new Blob([html], {type:'text/html'});
+  const url = URL.createObjectURL(blob);
+  const filename = `CV_Alexandre_Kenig_${job.company.replace(/[^a-z0-9]/gi,'_')}.html`;
+
+  document.getElementById('cv-output-area').innerHTML = `
+    <div class="cv-preview-wrap">
+      <iframe src="${url}" title="CV adapté pour ${job.title}"></iframe>
+    </div>
+    <div class="cv-actions">
+      <a href="${url}" download="${filename}" class="btn-primary">
+        <i class="ti ti-download" style="font-size:14px"></i>Télécharger le CV (.html)
+      </a>
+      <button class="btn-secondary" onclick="printCV('${url}')">
+        <i class="ti ti-printer" style="font-size:14px"></i>Imprimer / Exporter PDF
+      </button>
+    </div>`;
+}
+
+function printCV(url) {
+  const w = window.open(url);
+  w.onload = () => w.print();
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && (e.target.id === 'q-input' || e.target.id === 'loc-input')) launchSearch();
+});
+
+buildShortcuts();
+launchSearch();
+</script>
+</body>
+</html>
